@@ -152,8 +152,11 @@ h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 700; letter-spacing: -.
 
 /* ---------- About ---------- */
 .about { background: var(--band); color: var(--band-text); }
-.about-inner { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); gap: 24px 32px; padding-block: clamp(64px, 9vw, 112px); }
+.about-inner { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px clamp(32px, 6vw, 80px); align-items: center; padding-block: clamp(64px, 9vw, 112px); }
 .about p { max-width: 28ch; font: 500 clamp(1.6rem, 3.4vw, 2.5rem)/1.3 var(--display); letter-spacing: -.015em; }
+.about-text h2 { margin-bottom: 24px; }
+.portrait img { display: block; width: 100%; height: auto; border-radius: 4px 4px 0 0; }
+.portrait::after { content: ""; display: block; height: 8px; background: linear-gradient(90deg, #46c3d3, #dca24e); } /* the two river colors */
 
 /* ---------- Footer ---------- */
 .footer { padding-block: 28px; color: var(--muted); font-size: .92rem; }
@@ -166,6 +169,7 @@ h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 700; letter-spacing: -.
   .result-score { grid-column: 1 / -1; }
   .result-marks { text-align: right; }
   .hobbies { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; }
+  .portrait { width: 100%; max-width: 440px; }
 }
 @media (max-width: 480px) {
   .nav-inner { gap: 14px; }
