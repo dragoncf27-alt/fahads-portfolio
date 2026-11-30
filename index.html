@@ -37,6 +37,7 @@
       <nav aria-label="Main">
         <a href="#education">Education</a>
         <a href="#hobbies">Hobbies</a>
+        <a href="#gallery">Gallery</a>
         <a href="#about">About</a>
       </nav>
       <button class="theme-toggle" type="button" aria-label="Switch color theme">
@@ -132,6 +133,36 @@
       </ul>
     </section>
 
+    <section class="section wrap" id="gallery">
+      <div class="section-head">
+        <h2>Gallery</h2>
+        <p>Select a photo to see it larger.</p>
+      </div>
+
+      <ul class="gallery">
+        <li style="--ratio: 1.33">
+          <a href="gallery/city-night.jpg">
+            <img src="gallery/city-night.jpg" width="845" height="636" loading="lazy" alt="Standing outdoors at night, with city lights on the hills behind">
+          </a>
+        </li>
+        <li style="--ratio: 1.08">
+          <a href="gallery/evening-portrait.webp">
+            <img src="gallery/evening-portrait.webp" width="772" height="714" loading="lazy" alt="Evening portrait in a black jacket and a T-shirt with cartoon eyes">
+          </a>
+        </li>
+        <li style="--ratio: 0.84">
+          <a href="gallery/teddy-bear.jpg">
+            <img src="gallery/teddy-bear.jpg" width="707" height="842" loading="lazy" alt="Smiling while holding a fluffy teddy bear">
+          </a>
+        </li>
+      </ul>
+
+      <dialog class="viewer" aria-label="Enlarged photo">
+        <form method="dialog"><button>Close</button></form>
+        <img alt="">
+      </dialog>
+    </section>
+
     <section class="about" id="about">
       <div class="wrap about-inner">
         <figure class="portrait">
@@ -140,6 +171,14 @@
         <div class="about-text">
         <h2>About</h2>
         <p>I&rsquo;m a 21-year-old student from Muzaffarabad. I completed my Matric and FSc at APS Muzaffarabad, and I&rsquo;m focused on learning and growing every day.</p>
+          <ul class="socials" aria-label="Social links">
+            <li>
+              <a href="https://www.instagram.com/fahadmasoodawan/" target="_blank" rel="noopener me">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg>
+                <span>Instagram</span>
+              </a>
+            </li>
+          </ul>
         </div>
       </div>
     </section>

@@ -29,6 +29,23 @@
     paint();
   });
 
+  // Gallery: open a photo in a larger view (without this, the link opens the image file)
+  var viewer = document.querySelector(".viewer");
+  if (viewer && viewer.showModal) {
+    var large = viewer.querySelector("img");
+    document.querySelectorAll(".gallery a").forEach(function (link) {
+      link.addEventListener("click", function (event) {
+        event.preventDefault();
+        large.src = link.href;
+        large.alt = link.querySelector("img").alt;
+        viewer.showModal();
+      });
+    });
+    viewer.addEventListener("click", function (event) {
+      if (event.target === viewer) viewer.close(); // a click outside the photo closes it
+    });
+  }
+
   /* ---------------------------------------------------------------
      River map: a stylised contour drawing of the Neelum and Jhelum
      meeting at Domel. Positions are fractions of the canvas (0 to 1).

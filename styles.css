@@ -150,6 +150,24 @@ h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 700; letter-spacing: -.
 .hobbies p { margin-top: 6px; color: var(--muted); }
 .nowrap { white-space: nowrap; }
 
+/* ---------- Gallery ---------- */
+#gallery { padding-top: 0; }
+/* widths follow each photo's shape, so the row has one height and nothing is cropped */
+.gallery { list-style: none; display: flex; align-items: flex-start; gap: 16px; }
+.gallery li { flex: var(--ratio) 1 0; min-width: 0; }
+.gallery a { display: block; border-radius: 4px; overflow: hidden; }
+.gallery img { display: block; width: 100%; height: auto; transition: transform .35s; }
+.gallery a:hover img { transform: scale(1.03); }
+.viewer { margin: auto; border: 0; background: transparent; max-width: min(94vw, 900px); max-height: 94vh; overflow: hidden; }
+.viewer::backdrop { background: rgba(3, 14, 18, .92); }
+.viewer form { text-align: right; margin-bottom: 10px; }
+.viewer button { font: 600 .95rem var(--body); padding: 8px 18px; background: #e6f2f2; color: #0a242d; border: 0; border-radius: 4px; cursor: pointer; }
+.viewer img { display: block; max-width: 100%; max-height: calc(94vh - 60px); margin-inline: auto; border-radius: 4px; }
+@media (max-width: 640px) {
+  .gallery { flex-direction: column; align-items: stretch; }
+  .gallery li { flex: none; }
+}
+
 /* ---------- About ---------- */
 .about { background: var(--band); color: var(--band-text); }
 .about-inner { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px clamp(32px, 6vw, 80px); align-items: center; padding-block: clamp(64px, 9vw, 112px); }
@@ -157,6 +175,11 @@ h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 700; letter-spacing: -.
 .about-text h2 { margin-bottom: 24px; }
 .portrait img { display: block; width: 100%; height: auto; border-radius: 4px 4px 0 0; }
 .portrait::after { content: ""; display: block; height: 8px; background: linear-gradient(90deg, #46c3d3, #dca24e); } /* the two river colors */
+.socials { list-style: none; display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.socials a { display: inline-flex; align-items: center; gap: 10px; padding: 11px 20px; border: 1.5px solid var(--band-text); border-radius: 4px; text-decoration: none; font-weight: 600; }
+.socials a:hover { background: var(--band-text); color: var(--band); }
+.about :focus-visible { outline-color: var(--band-text); }
+.socials svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; }
 
 /* ---------- Footer ---------- */
 .footer { padding-block: 28px; color: var(--muted); font-size: .92rem; }
@@ -178,8 +201,8 @@ h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 700; letter-spacing: -.
   .brand-short { display: inline; }
   .map canvas { aspect-ratio: 1; }
 }
-@media (max-width: 359px) {
-  /* very narrow screens: the menu moves to its own row */
+@media (max-width: 439px) {
+  /* narrow screens: the menu moves to its own row */
   .nav-inner { flex-wrap: wrap; height: auto; padding-block: 12px; row-gap: 8px; }
   .nav nav { order: 3; width: 100%; justify-content: space-between; }
 }
