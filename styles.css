@@ -1,0 +1,192 @@
+/*
+  Theme: the two rivers of Muzaffarabad. Neelum blue-green and Jhelum ochre
+  on a cool mountain-mist ground.
+  Layout: name beside a contour map, then results as a ledger drawn to scale.
+*/
+:root {
+  color-scheme: light;
+  --bg: #eaf1f1;
+  --surface: #f7fbfb;
+  --text: #0a242d;
+  --muted: #47636b;
+  --line: #c6d8da;
+  --contour: #9dbbbd;
+  --neelum: #05758a;
+  --jhelum: #9a620f;
+  --band: #0a2b36;
+  --band-text: #e6f2f2;
+
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #071a21;
+    --surface: #0b232c;
+    --text: #e4f0f0;
+    --muted: #94b0b5;
+    --line: #1c3d47;
+    --contour: #23505a;
+    --neelum: #46c3d3;
+    --jhelum: #dca24e;
+    --band: #0e2d38;
+    --band-text: #e6f2f2;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #071a21;
+  --surface: #0b232c;
+  --text: #e4f0f0;
+  --muted: #94b0b5;
+  --line: #1c3d47;
+  --contour: #23505a;
+  --neelum: #46c3d3;
+  --jhelum: #dca24e;
+  --band: #0e2d38;
+  --band-text: #e6f2f2;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 400 1rem/1.6 var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.05; text-wrap: balance; }
+:focus-visible { outline: 3px solid var(--neelum); outline-offset: 3px; }
+.wrap { width: min(1140px, 100% - 40px); margin-inline: auto; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 30; background: var(--text); color: var(--bg); padding: 8px 14px; }
+.skip:focus { top: 12px; }
+
+/* ---------- Navigation ---------- */
+.nav { border-bottom: 1px solid var(--line); }
+.nav-inner { display: flex; align-items: center; gap: 24px; height: 72px; }
+.brand { margin-right: auto; text-decoration: none; font: 700 1.1rem var(--display); }
+.brand-short { display: none; }
+.nav nav { display: flex; gap: 22px; }
+.nav nav a, .footer a { text-decoration: none; font-weight: 500; color: var(--muted); }
+.nav nav a:hover, .footer a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 5px; }
+.theme-toggle {
+  display: grid; place-items: center; width: 40px; height: 40px; flex: none;
+  border: 1px solid var(--line); border-radius: 50%;
+  background: transparent; color: var(--text); cursor: pointer;
+}
+.theme-toggle:hover { border-color: var(--text); }
+.theme-toggle svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.icon-sun, :root[data-theme="dark"] .icon-moon { display: none; }
+:root[data-theme="dark"] .icon-sun { display: block; }
+html:not(.js) .theme-toggle { display: none; }
+
+/* ---------- Hero ---------- */
+.hero {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(28px, 5vw, 72px); align-items: center;
+  padding-block: clamp(32px, 6vw, 72px);
+}
+h1 { font-size: clamp(4rem, 10vw, 8.2rem); font-weight: 800; letter-spacing: -.025em; line-height: .92; }
+.tagline { margin-top: 28px; max-width: 30ch; font-size: clamp(1.15rem, 2vw, 1.4rem); line-height: 1.5; color: var(--muted); }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+.btn {
+  display: inline-block; text-decoration: none; font-weight: 600;
+  padding: 13px 22px; border: 1.5px solid var(--text); border-radius: 4px;
+  transition: background .2s, color .2s;
+}
+.btn:hover { background: var(--text); color: var(--bg); }
+.btn-primary { background: var(--text); color: var(--bg); }
+.btn-primary:hover { background: var(--neelum); border-color: var(--neelum); }
+
+.clock { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: .95rem; }
+.clock time { display: block; font: 600 clamp(2rem, 4vw, 2.8rem)/1.2 var(--display); font-variant-numeric: tabular-nums; color: var(--neelum); }
+
+.map { min-width: 0; background: var(--surface); border: 1px solid var(--line); }
+.map canvas { display: block; width: 100%; aspect-ratio: 1 / .92; }
+.map figcaption {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px;
+  padding: 14px 18px; border-top: 1px solid var(--line); font-size: .9rem; color: var(--muted);
+}
+.neelum { color: var(--neelum); }
+.jhelum { color: var(--jhelum); }
+.coords { font-variant-numeric: tabular-nums; }
+html:not(.js) .map canvas { display: none; }
+html:not(.js) .map figcaption { border-top: 0; }
+
+/* ---------- Education ---------- */
+.section { padding-block: clamp(64px, 9vw, 112px); }
+h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 700; letter-spacing: -.03em; }
+.section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-bottom: 32px; }
+.section-head p { color: var(--muted); }
+
+.results { list-style: none; border-bottom: 1px solid var(--line); }
+.result {
+  display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 3fr) minmax(0, 5fr);
+  gap: 16px 32px; align-items: center;
+  padding-block: 30px; border-top: 1px solid var(--line);
+}
+.result h3 { font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight: 700; letter-spacing: -.02em; }
+.result-name p { margin-top: 6px; color: var(--muted); }
+.result-marks { font-size: 1.1rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.result-marks strong { font: 600 clamp(2rem, 4.6vw, 3.4rem) var(--display); letter-spacing: -.02em; color: var(--text); }
+.result-score > strong { display: block; margin-bottom: 8px; font: 600 1.35rem var(--display); font-variant-numeric: tabular-nums; }
+.bar { display: block; height: 14px; background: var(--line); }
+.bar i { display: block; width: var(--score); height: 100%; background: var(--neelum); }
+.results .result:nth-child(even) .bar i { background: var(--jhelum); }
+
+/* ---------- Hobbies ---------- */
+#hobbies { padding-top: 0; }
+.hobbies { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.hobbies li { padding-top: 24px; border-top: 4px solid var(--neelum); }
+.hobbies li:nth-child(even) { border-top-color: var(--jhelum); }
+.hobbies svg { width: 52px; height: 52px; fill: none; stroke: var(--neelum); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.hobbies li:nth-child(even) svg { stroke: var(--jhelum); }
+.hobbies h3 { margin-top: 28px; font-size: clamp(1.25rem, 2.2vw, 1.6rem); letter-spacing: -.01em; }
+.hobbies p { margin-top: 6px; color: var(--muted); }
+.nowrap { white-space: nowrap; }
+
+/* ---------- About ---------- */
+.about { background: var(--band); color: var(--band-text); }
+.about-inner { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); gap: 24px 32px; padding-block: clamp(64px, 9vw, 112px); }
+.about p { max-width: 28ch; font: 500 clamp(1.6rem, 3.4vw, 2.5rem)/1.3 var(--display); letter-spacing: -.015em; }
+
+/* ---------- Footer ---------- */
+.footer { padding-block: 28px; color: var(--muted); font-size: .92rem; }
+.footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 820px) {
+  .hero, .about-inner { grid-template-columns: minmax(0, 1fr); }
+  .result { grid-template-columns: minmax(0, 1fr) auto; }
+  .result-score { grid-column: 1 / -1; }
+  .result-marks { text-align: right; }
+  .hobbies { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; }
+}
+@media (max-width: 480px) {
+  .nav-inner { gap: 14px; }
+  .nav nav { gap: 14px; font-size: .92rem; }
+  .brand-full { display: none; }
+  .brand-short { display: inline; }
+  .map canvas { aspect-ratio: 1; }
+}
+@media (max-width: 359px) {
+  /* very narrow screens: the menu moves to its own row */
+  .nav-inner { flex-wrap: wrap; height: auto; padding-block: 12px; row-gap: 8px; }
+  .nav nav { order: 3; width: 100%; justify-content: space-between; }
+}
+
+/* ---------- Accessibility and print ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
+@media print {
+  .nav nav, .theme-toggle, .actions, .map { display: none; }
+  .hero { grid-template-columns: 1fr; }
+  .about { background: none; color: inherit; }
+}
