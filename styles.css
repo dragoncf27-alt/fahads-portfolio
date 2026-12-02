@@ -175,6 +175,11 @@ h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 700; letter-spacing: -.
 .about-text h2 { margin-bottom: 24px; }
 .portrait img { display: block; width: 100%; height: auto; border-radius: 4px 4px 0 0; }
 .portrait::after { content: ""; display: block; height: 8px; background: linear-gradient(90deg, #46c3d3, #dca24e); } /* the two river colors */
+.stats { display: flex; flex-wrap: wrap; gap: 16px 48px; margin-top: 32px; }
+.stats + .stats { margin-top: 20px; }
+.stats dt { font-size: .85rem; opacity: .75; }
+.stats dd { font: 600 1.7rem/1.2 var(--display); font-variant-numeric: tabular-nums; }
+.stats small { font: 500 .9rem var(--body); opacity: .75; margin-left: 4px; }
 .socials { list-style: none; display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 .socials a { display: inline-flex; align-items: center; gap: 10px; padding: 11px 20px; border: 1.5px solid var(--band-text); border-radius: 4px; text-decoration: none; font-weight: 600; }
 .socials a:hover { background: var(--band-text); color: var(--band); }
