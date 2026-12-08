@@ -80,11 +80,11 @@
     11: [46.68, 51.95], 12: [52.4, 67.4], 13: [67.48, 74.7], 14: [74.78, 81.45]
   };
   var Audio = window.AudioContext || window.webkitAudioContext;
-  var audio = null, recording = null, source = null, turn = 0;
+  var audio = null, loaded = {}, source = null, turn = 0;
 
-  function loadRecording() {
-    if (!recording) {
-      recording = fetch(RECORDING)
+  function load(url) {
+    if (!loaded[url]) {
+      loaded[url] = fetch(url)
         .then(function (response) {
           if (!response.ok) throw new Error("Recording not found");
           return response.arrayBuffer();
@@ -92,21 +92,26 @@
         .then(function (data) {
           return new Promise(function (done, failed) { audio.decodeAudioData(data, done, failed); });
         });
-      recording.catch(function () { recording = null; }); // try again on the next click
+      loaded[url].catch(function () { delete loaded[url]; }); // try again on the next click
     }
-    return recording;
+    return loaded[url];
   }
 
+  // English plays part of Fahad's recording. Other languages play an AI-generated clip,
+  // voice/<language>/<part>.m4a, made from the words in voice/lines.tsv.
   function play(element) {
-    var clip = CLIPS[element.getAttribute("data-voice")];
-    if (!clip || !Audio || language() !== "en") return read(element);
+    var part = element.getAttribute("data-voice");
+    var code = language();
+    var clip = CLIPS[part];
+    if (!clip || !Audio) return read(element);
+    var url = code === "en" ? RECORDING : "voice/" + code + "/" + part + ".m4a";
     stop();
     var mine = turn;
     reading = element;
     element.classList.add("being-read");
     audio = audio || new Audio();
     audio.resume(); // must happen during the click, or phones stay silent
-    loadRecording().then(function (buffer) {
+    load(url).then(function (buffer) {
       if (mine !== turn) return; // something else was clicked while this was loading
       var meter = audio.createAnalyser();
       meter.fftSize = 1024;
@@ -115,10 +120,11 @@
       source.connect(meter);
       meter.connect(audio.destination);
       source.onended = function () { if (mine === turn) stop(); };
-      source.start(0, clip[0], clip[1] - clip[0]);
+      if (code === "en") source.start(0, clip[0], clip[1] - clip[0]);
+      else source.start();
       startTalking(meter);
     }, function () {
-      if (mine === turn) read(element); // fall back to the computer voice
+      if (mine === turn) read(element); // fall back to the device's own voice
     });
   }
 
@@ -185,7 +191,10 @@
     say(message(on ? "on" : "off"));
   });
 
+  var heard = "en";
   document.addEventListener("site-language", function () {
+    if (language() === heard) return; // sent again when a font arrives; keep talking
+    heard = language();
     stop();
     say(message("hint"));
   });
