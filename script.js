@@ -5,18 +5,22 @@
   // Live Pakistan time, whatever time zone the visitor is in
   var clockTime = document.getElementById("clock-time");
   var clockDate = document.getElementById("clock-date");
-  var timeFormat = new Intl.DateTimeFormat("en-US", {
+  var timeOptions = {
     timeZone: "Asia/Karachi", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true
-  });
-  var dateFormat = new Intl.DateTimeFormat("en-GB", {
+  };
+  var dateOptions = {
     timeZone: "Asia/Karachi", weekday: "long", day: "numeric", month: "long", year: "numeric"
-  });
+  };
+  var timeFormat = new Intl.DateTimeFormat("en-US", timeOptions);
+  var dateFormat = new Intl.DateTimeFormat("en-GB", dateOptions);
+  var timer;
   function showTime() {
+    clearTimeout(timer);
     var now = new Date();
     clockTime.textContent = timeFormat.format(now);
     clockTime.setAttribute("datetime", now.toISOString());
     clockDate.textContent = dateFormat.format(now);
-    setTimeout(showTime, 1000 - now.getMilliseconds()); // update as each new second begins
+    timer = setTimeout(showTime, 1000 - now.getMilliseconds()); // update as each new second begins
   }
   showTime();
   document.getElementById("clock").hidden = false;
@@ -174,7 +178,7 @@
   }
 
   function label(text, x, y, color, align) {
-    ctx.font = '600 ' + Math.max(13, width * 0.028) + 'px "Instrument Sans", system-ui, sans-serif';
+    ctx.font = '600 ' + Math.max(13, width * 0.028) + 'px "Instrument Sans", "Noto Nastaliq Urdu", system-ui, sans-serif';
     ctx.textAlign = align || "left";
     ctx.textBaseline = "middle";
     ctx.lineJoin = "round";
@@ -207,8 +211,8 @@
     river(rivers.jhelum, upper, colors.jhelum, thick, flow);
     river(rivers.merged, lower, blend, thick * 1.6, flow);
 
-    label("Neelum", 0.66, 0.07, colors.neelum, "right");
-    label("Jhelum", 0.84, 0.82, colors.jhelum, "center");
+    label(mapName(0, "Neelum"), 0.66, 0.07, colors.neelum, "right");
+    label(mapName(1, "Jhelum"), 0.84, 0.82, colors.jhelum, "center");
 
     if (upper === 1) {
       ctx.beginPath();
@@ -218,7 +222,7 @@
       ctx.strokeStyle = colors.text;
       ctx.lineWidth = 2.5;
       ctx.stroke();
-      label("Domel", MEET[0] - 0.04, MEET[1] + 0.08, colors.text, "center");
+      label(mapName(2, "Domel"), MEET[0] - 0.04, MEET[1] + 0.08, colors.text, "center");
     }
   }
 
@@ -274,4 +278,14 @@
     }).observe(canvas);
   }
   if (document.fonts) document.fonts.ready.then(frame);
+
+  // When the visitor picks a language, redo the clock and the map names
+  function mapName(i, fallback) { return window.siteLanguage ? window.siteLanguage.map[i] : fallback; }
+  document.addEventListener("site-language", function () {
+    var code = window.siteLanguage.code;
+    timeFormat = new Intl.DateTimeFormat(code === "en" ? "en-US" : root.lang, timeOptions);
+    dateFormat = new Intl.DateTimeFormat(code === "en" ? "en-GB" : root.lang, dateOptions);
+    showTime();
+    frame();
+  });
 })();

@@ -69,7 +69,7 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.05; text-wrap: balance;
 /* ---------- Navigation ---------- */
 .nav { border-bottom: 1px solid var(--line); }
 .nav-inner { display: flex; align-items: center; gap: 24px; height: 72px; }
-.brand { margin-right: auto; text-decoration: none; font: 700 1.1rem var(--display); }
+.brand { margin-inline-end: auto; text-decoration: none; font: 700 1.1rem var(--display); }
 .brand-short { display: none; }
 .nav nav { display: flex; gap: 22px; }
 .nav nav a, .footer a { text-decoration: none; font-weight: 500; color: var(--muted); }
@@ -179,7 +179,7 @@ h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 700; letter-spacing: -.
 .stats + .stats { margin-top: 20px; }
 .stats dt { font-size: .85rem; opacity: .75; }
 .stats dd { font: 600 1.7rem/1.2 var(--display); font-variant-numeric: tabular-nums; }
-.stats small { font: 500 .9rem var(--body); opacity: .75; margin-left: 4px; }
+.stats small { font: 500 .9rem var(--body); opacity: .75; margin-inline-start: 4px; }
 .socials { list-style: none; display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 .socials a { display: inline-flex; align-items: center; gap: 10px; padding: 11px 20px; border: 1.5px solid var(--band-text); border-radius: 4px; text-decoration: none; font-weight: 600; }
 .socials a:hover { background: var(--band-text); color: var(--band); }
@@ -206,11 +206,38 @@ h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 700; letter-spacing: -.
   .brand-short { display: inline; }
   .map canvas { aspect-ratio: 1; }
 }
-@media (max-width: 439px) {
+@media (max-width: 640px) {
   /* narrow screens: the menu moves to its own row */
   .nav-inner { flex-wrap: wrap; height: auto; padding-block: 12px; row-gap: 8px; }
-  .nav nav { order: 3; width: 100%; justify-content: space-between; }
+  .nav nav { order: 3; width: 100%; justify-content: space-between; flex-wrap: wrap; }
 }
+
+/* ---------- Languages ---------- */
+.lang {
+  height: 40px; flex: none; padding: 0 8px; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 20px;
+  background: var(--bg); color: var(--text); font: 500 .92rem var(--body);
+}
+.lang:hover { border-color: var(--text); }
+html:not(.js) .lang { display: none; }
+/* numbers keep their left-to-right order inside Urdu */
+.result-marks, .result-score > strong, .stats dd:not([data-i18n]), .clock time, .coords { direction: ltr; unicode-bidi: isolate; }
+[dir="rtl"] .stats dd, [dir="rtl"] .clock time { text-align: right; }
+:root:lang(zh) {
+  --display: "Bricolage Grotesque", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+  --body: "Instrument Sans", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+}
+/* Urdu: joined letters need no letter spacing and much taller lines */
+:root:lang(ur) {
+  --display: "Noto Nastaliq Urdu", "Segoe UI", serif;
+  --body: "Noto Nastaliq Urdu", "Segoe UI", serif;
+}
+:root:lang(ur) * { letter-spacing: 0 !important; }
+:root:lang(ur) body { line-height: 2.1; }
+:root:lang(ur) h1 { font-size: clamp(3rem, 7vw, 5.6rem); line-height: 1.7; }
+:root:lang(ur) h2, :root:lang(ur) h3 { line-height: 1.8; }
+:root:lang(ur) .about p { font-size: clamp(1.25rem, 2.4vw, 1.7rem); line-height: 2.2; }
+:root:lang(ur) .talker-bubble { line-height: 2.1; }
 
 /* ---------- Talking photo ---------- */
 .talker { position: fixed; right: 16px; bottom: 16px; z-index: 20; --size: 112px; }

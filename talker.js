@@ -24,25 +24,42 @@
     clearTimeout(bubbleTimer);
     bubbleTimer = setTimeout(function () { bubble.classList.remove("show"); }, 5000);
   }
-  say("Click any line and I’ll read it.");
+  // The chosen language (set by i18n.js); English until another one is picked
+  function language() { return window.siteLanguage ? window.siteLanguage.code : "en"; }
+  function message(name) {
+    var english = { hint: "Click any line and I’ll read it.", on: "Voice on. Click any line.", off: "Voice off." };
+    return window.siteLanguage ? window.siteLanguage.talker[name] : english[name];
+  }
+  say(message("hint"));
 
-  // Prefer a male English voice when the device has one
+  // The device's voices for the chosen language, preferring a male one
+  function voices() {
+    var code = language();
+    var wanted = code === "zh" ? /^(zh[-_](CN|SG)|cmn)/i : new RegExp("^" + code + "([-_]|$)", "i");
+    return synth.getVoices().filter(function (v) { return wanted.test(v.lang); });
+  }
   function voice() {
-    var english = synth.getVoices().filter(function (v) { return /^en/i.test(v.lang); });
-    return english.filter(function (v) {
+    var matching = voices();
+    return matching.filter(function (v) {
       return /\bmale\b|david|mark|guy|ryan|george|daniel/i.test(v.name);
-    })[0] || english[0] || null;
+    })[0] || matching[0] || null;
   }
 
   // Turn what is on screen into something that sounds right
   function spoken(element) {
-    var joiner = element.matches(".clock, .stats > div") ? ", " : " ";
-    return element.innerText
+    var joiner = element.matches(".clock, .stats > div, .stats") ? ", " : " ";
+    var text = element.innerText
       .trim()
       .replace(/\s*\n+\s*/g, joiner)
+      .replace(/(\d+:\d\d):\d\d/g, "$1");
+    if (language() !== "en") {
+      return text
+        .replace(/\d′\d+″/g, "") // the height in centimetres follows
+        .replace(/(\d+)\s*\/\s*(\d+)/g, window.siteLanguage.talker.outOf);
+    }
+    return text
       .replace(/(\d)′(\d+)″/g, "$1 foot $2,")
       .replace(/(\d+)\s*\/\s*(\d+)/g, "$1 out of $2")
-      .replace(/(\d+:\d\d):\d\d/g, "$1")
       .replace(/\bcm\b/g, "centimetres")
       .replace(/\bkg\b/g, "kilograms")
       .replace(/©/g, "Copyright");
@@ -82,7 +99,7 @@
 
   function play(element) {
     var clip = CLIPS[element.getAttribute("data-voice")];
-    if (!clip || !Audio) return read(element);
+    if (!clip || !Audio || language() !== "en") return read(element);
     stop();
     var mine = turn;
     reading = element;
@@ -141,10 +158,11 @@
     var text = spoken(element);
     if (!text) return;
     stop();
-    var line = new SpeechSynthesisUtterance(text);
     var chosen = voice();
+    if (!chosen && language() !== "en" && synth.getVoices().length) return say(message("noVoice"));
+    var line = new SpeechSynthesisUtterance(text);
     if (chosen) line.voice = chosen;
-    line.lang = chosen ? chosen.lang : "en-US";
+    line.lang = chosen ? chosen.lang : document.documentElement.lang;
     line.onstart = function () { if (current === line) startTalking(); };
     line.onend = line.onerror = function () { if (current === line) stop(); };
     current = line;
@@ -164,7 +182,12 @@
     on = !on;
     face.setAttribute("aria-pressed", on);
     if (!on) stop();
-    say(on ? "Voice on. Click any line." : "Voice off.");
+    say(message(on ? "on" : "off"));
+  });
+
+  document.addEventListener("site-language", function () {
+    stop();
+    say(message("hint"));
   });
 
   window.addEventListener("pagehide", stop);
