@@ -212,6 +212,42 @@ h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 700; letter-spacing: -.
   .nav nav { order: 3; width: 100%; justify-content: space-between; }
 }
 
+/* ---------- Talking photo ---------- */
+.talker { position: fixed; right: 16px; bottom: 16px; z-index: 20; --size: 112px; }
+.talker[hidden] { display: none; }
+.talker-face {
+  display: block; width: var(--size); height: var(--size); padding: 4px;
+  border: 0; border-radius: 50%; cursor: pointer;
+  background: linear-gradient(135deg, #46c3d3, #dca24e);
+  box-shadow: 0 8px 24px rgba(3, 14, 18, .35);
+  animation: talker-breathe 4s ease-in-out infinite;
+}
+.talker-face svg { display: block; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; }
+.talker-face[aria-pressed="false"] { filter: grayscale(1); opacity: .65; animation: none; }
+.talking .talker-face { animation: talker-nod 1.3s ease-in-out infinite, talker-ring 1.3s ease-out infinite; }
+.talker-bubble {
+  position: absolute; right: 0; bottom: calc(100% + 10px); width: max-content; max-width: 220px;
+  padding: 9px 14px; border-radius: 14px 14px 2px 14px;
+  background: var(--text); color: var(--bg); font-size: .88rem; font-weight: 500; line-height: 1.4;
+  opacity: 0; pointer-events: none; transition: opacity .25s;
+}
+.talker-bubble.show { opacity: 1; }
+.being-read { background: rgba(70, 195, 211, .22); box-shadow: 0 0 0 6px rgba(70, 195, 211, .22); border-radius: 2px; }
+.js .footer { padding-bottom: 148px; } /* room so the photo never covers the footer */
+@keyframes talker-breathe { 50% { transform: translateY(-4px); } }
+@keyframes talker-nod { 30% { transform: rotate(-3deg) scale(1.04); } 70% { transform: rotate(2deg); } }
+@keyframes talker-ring { from { box-shadow: 0 0 0 0 rgba(70, 195, 211, .7); } to { box-shadow: 0 0 0 18px rgba(70, 195, 211, 0); } }
+@media (max-width: 640px) {
+  .talker { right: 10px; bottom: 10px; --size: 76px; }
+  .js .footer { padding-bottom: 104px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .talker .talker-face { animation: none; }
+}
+@media print {
+  .talker { display: none; }
+}
+
 /* ---------- Accessibility and print ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
